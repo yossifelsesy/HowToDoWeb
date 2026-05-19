@@ -1,0 +1,41 @@
+﻿@{
+    ViewData["Title"] = "Verify Your Email";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+            <div class="card shadow-lg border-0 rounded-lg mt-5">
+                <div class="card-header bg-warning text-dark text-center py-4">
+                    <h3 class="my-2 fw-bold">📧 Security Verification</h3>
+                    <p class="mb-0 small text-muted">We sent a 6-digit security code to your email.</p>
+                </div>
+                <div class="card-body p-4 p-md-5">
+                    
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                    <form asp-action="VerifyEmail" method="post">
+                        <div class="form-group mb-4 text-center">
+                            <label for="verificationCode" class="form-label fw-bold mb-3 fs-5">Enter 6-Digit Code</label>
+                            <input type="text" 
+                                   name="code" 
+                                   id="verificationCode" 
+                                   class="form-control form-control-lg text-center fw-bold letter-spacing-lg" 
+                                   placeholder="000000" 
+                                   maxlength="6" 
+                                   required 
+                                   style="font-size: 2rem; letter-spacing: 8px;" />
+                        </div>
+                        
+                        <div class="d-grid gap-2">
+                            <button class="btn btn-warning btn-lg fw-bold text-dark" type="submit">Verify & Activate Account</button>
+                        </div>
+                    </form>
+                </div>
+                <div class="card-footer text-center py-3 bg-light">
+                    <p class="small mb-0 text-muted">Didn't get the email? Check your spam folder or try registering again.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,38 @@
+﻿@model IEnumerable<HowToDoWeb.Models.Tutorial>
+
+@{
+    ViewData["Title"] = "My Dashboard";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml"; 
+}
+
+<div class="container mt-3">
+    <h2 class="text-primary fw-bold mb-4">My Published Guides</h2>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info shadow-sm fs-5">
+            You haven't published any tutorials yet. Time to share your knowledge!
+        </div>
+    }
+    else
+    {
+        <div class="row">
+            @foreach (var item in Model)
+            {
+                <div class="col-md-6 mb-4">
+                    <div class="card shadow-sm h-100 border-start border-primary border-4">
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold text-dark">@item.Title</h5>
+                            <p class="text-muted small mb-4">Published on @item.CreatedDate.ToString("MMM dd, yyyy")</p>
+                            
+                            <div class="d-flex gap-2">
+                                <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-outline-primary w-50">View</a>
+                                <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-warning w-50">Edit</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>

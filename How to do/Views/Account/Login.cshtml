@@ -1,0 +1,55 @@
+﻿@model HowToDoWeb.ViewModels.LoginViewModel
+
+@{
+    ViewData["Title"] = "Welcome Back";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+            @if (TempData["SuccessMessage"] != null)
+            {
+                <div class="alert alert-success alert-dismissible fade show text-center" role="alert">
+                    @TempData["SuccessMessage"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            }
+
+            <div class="card shadow-lg border-0 rounded-lg mt-4">
+                <div class="card-header bg-dark text-white text-center py-4">
+                    <h3 class="font-weight-light my-2 fw-bold">Welcome Back</h3>
+                    <p class="mb-0 small text-light">Sign in to continue.</p>
+                </div>
+                <div class="card-body p-4 p-md-5">
+                    <form asp-action="Login">
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+                        
+                        <div class="form-floating mb-3">
+                            <input asp-for="Username" class="form-control" id="loginUsername" placeholder="Enter your username" />
+                            <label for="loginUsername" class="text-muted">Username</label>
+                            <span asp-validation-for="Username" class="text-danger small"></span>
+                        </div>
+                        
+                        <div class="form-floating mb-4">
+                            <input asp-for="Password" class="form-control" id="loginPassword" placeholder="Enter your password" />
+                            <label for="loginPassword" class="text-muted">Password</label>
+                            <span asp-validation-for="Password" class="text-danger small"></span>
+                        </div>
+                        
+                        <div class="d-flex align-items-center justify-content-between mt-4 mb-0">
+                            <a class="small text-decoration-none" href="#">Forgot Password?</a>
+                            <button class="btn btn-dark px-4 fw-bold" type="submit">Login</button>
+                        </div>
+                    </form>
+                </div>
+                <div class="card-footer text-center py-3 bg-light">
+                    <div class="small"><a asp-action="Register" class="text-decoration-none">Need an account? Sign up!</a></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

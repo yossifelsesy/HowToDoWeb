@@ -1,0 +1,37 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="text-center py-5 mt-4">
+    <h1 class="display-3 fw-bolder text-dark mb-3">Learn How to Do <span style="color: #4F46E5;">Anything.</span></h1>
+    <p class="lead text-muted mb-5 fs-4">Explore step-by-step guides written by real people, for real people.</p>
+    
+    <div class="d-flex justify-content-center gap-3 mb-5">
+        <a asp-controller="Tutorial" asp-action="Index" class="btn btn-primary btn-lg px-5 py-3 fs-5">Browse Tutorials</a>
+        <a asp-controller="Account" asp-action="Register" class="btn btn-outline-dark btn-lg px-5 py-3 fs-5">Join the Community</a>
+    </div>
+</div>
+
+<div class="row mt-5 text-center">
+    <div class="col-md-4 mb-4">
+        <div class="card h-100 p-4">
+            <h1 class="display-4 mb-3">🛠️</h1>
+            <h4>Clear Steps</h4>
+            <p class="text-muted">No fluff, just the exact instructions you need to get the job done.</p>
+        </div>
+    </div>
+    <div class="col-md-4 mb-4">
+        <div class="card h-100 p-4">
+            <h1 class="display-4 mb-3">⚡</h1>
+            <h4>Learn Fast</h4>
+            <p class="text-muted">Read guides created by experts and enthusiasts from around the world.</p>
+        </div>
+    </div>
+    <div class="col-md-4 mb-4">
+        <div class="card h-100 p-4">
+            <h1 class="display-4 mb-3">✍️</h1>
+            <h4>Share Knowledge</h4>
+            <p class="text-muted">Create an account and write your own tutorials to help others.</p>
+        </div>
+    </div>
+</div>

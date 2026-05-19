@@ -1,0 +1,58 @@
+/* Import a modern, readable font from Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap');
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #f4f7f6; /* Soft, easy-on-the-eyes background */
+    color: #2b2d42;
+    padding-bottom: 60px;
+}
+
+/* Make the Navbar pop */
+.navbar-custom {
+    background: linear-gradient(135deg, #4F46E5 0%, #7C3AED 100%);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+    .navbar-custom .navbar-brand {
+        font-weight: 800;
+        letter-spacing: 0.5px;
+    }
+
+/* Modern Card Design */
+.card {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    overflow: hidden;
+}
+
+    /* The hover effect that makes it feel interactive */
+    .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 20px rgba(0, 0, 0, 0.1);
+    }
+
+.card-title {
+    font-weight: 600;
+    color: #1e1e2f;
+}
+
+/* Better buttons */
+.btn {
+    border-radius: 8px;
+    font-weight: 600;
+    padding: 10px 20px;
+    transition: all 0.2s;
+}
+
+.btn-primary {
+    background-color: #4F46E5;
+    border-color: #4F46E5;
+}
+
+    .btn-primary:hover {
+        background-color: #4338ca;
+        transform: scale(1.02);
+    }

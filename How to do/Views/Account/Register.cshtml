@@ -1,0 +1,61 @@
+﻿@model HowToDoWeb.ViewModels.RegisterViewModel
+
+@{
+    ViewData["Title"] = "Create an Account";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+            <div class="card shadow-lg border-0 rounded-lg mt-5">
+                <div class="card-header bg-primary text-white text-center py-4">
+                    <h3 class="font-weight-light my-2 fw-bold">Join the Community</h3>
+                    <p class="mb-0 small">Start writing your own tutorials today.</p>
+                </div>
+                <div class="card-body p-4 p-md-5">
+                    <form asp-action="Register">
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+                        
+                        <div class="form-floating mb-3">
+                            <input asp-for="Username" class="form-control" id="inputUsername" placeholder="Enter a username" />
+                            <label for="inputUsername" class="text-muted">Username</label>
+                            <span asp-validation-for="Username" class="text-danger small"></span>
+                        </div>
+                        <div class="form-floating mb-3">
+                            <input asp-for="Email"  class="form-control" id="input Email" placeholder="Enter a Email" />
+                            <label for="inputEmail" class="text-muted">Email</label>
+                            <span asp-validation-for="Email" class="text-danger small"></span>
+
+                        <div>
+
+                      
+                        </div>
+                        
+                        <div class="form-floating mb-3">
+                            <input asp-for="Password" class="form-control" id="inputPassword" placeholder="Create a password" />
+                            <label for="inputPassword" class="text-muted">Password</label>
+                            <span asp-validation-for="Password" class="text-danger small"></span>
+                        </div>
+                        
+                        <div class="form-floating mb-4">
+                            <input asp-for="ConfirmPassword" class="form-control" id="inputConfirmPassword" placeholder="Confirm password" />
+                            <label for="inputConfirmPassword" class="text-muted">Confirm Password</label>
+                            <span asp-validation-for="ConfirmPassword" class="text-danger small"></span>
+                        </div>
+                        
+                        <div class="d-grid gap-2 mt-4 mb-0">
+                            <button class="btn btn-primary btn-lg fw-bold" type="submit">Create Account</button>
+                        </div>
+                    </form>
+                </div>
+                <div class="card-footer text-center py-3 bg-light">
+                    <div class="small"><a asp-action="Login" class="text-decoration-none">Have an account? Go to login</a></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
