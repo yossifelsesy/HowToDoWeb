@@ -1,0 +1,13 @@
+﻿@{
+    ViewData["Title"] = "Access Denied";
+}
+
+<div class="container mt-5 text-center">
+    <div class="alert alert-danger shadow-sm d-inline-block p-5">
+        <h1 class="display-1 fw-bold">🛑</h1>
+        <h2 class="text-danger fw-bolder mt-3">Access Denied</h2>
+        <p class="lead mt-3">You do not have permission to perform this action.</p>
+        <p class="text-muted small">Only the system Administrator can delete guides.</p>
+        <a asp-controller="Tutorial" asp-action="Index" class="btn btn-outline-danger mt-4 fw-bold">Return to Guides</a>
+    </div>
+</div>

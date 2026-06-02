@@ -1,8 +1,9 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authorization;
 using HowToDoWeb.Data;
 using HowToDoWeb.Models;
-using HowToDoWeb.ViewModels;
 using System.Linq;
+using System;
 
 namespace HowToDoWeb.Controllers
 {
@@ -15,141 +16,129 @@ namespace HowToDoWeb.Controllers
             _context = context;
         }
 
-        // 1. LISTING DATA
+        // --- 1. READ ALL ---
+        [HttpGet]
         public IActionResult Index()
         {
-            // Using ViewData to pass a simple page title
-            ViewData["PageTitle"] = "All Tutorials";
-
             var tutorials = _context.Tutorials.ToList();
             return View(tutorials);
         }
 
-        // 2. SHOW DETAILS
+        // --- 2. READ ONE ---
+        [HttpGet]
         public IActionResult Details(int id)
         {
-            var tutorial = _context.Tutorials.FirstOrDefault(t => t.Id == id);
+            var tutorial = _context.Tutorials.Find(id);
             if (tutorial == null) return NotFound();
-
-            // Using ViewBag to pass dynamic data
-            ViewBag.AuthorNote = $"Written by {tutorial.Author}";
 
             return View(tutorial);
         }
 
-        // 3. ADD DATA (GET) WITH PREVENTION
-        
+        // --- 3. CREATE ---
+        [Authorize]
+        [HttpGet]
         public IActionResult Create()
         {
-            // 1. Check if user is logged in
-            if (!User.Identity.IsAuthenticated)
-            {
-                return RedirectToAction("Login", "Account");
-            }
-
-            // 2. Find the user in the database
-            var currentUser = _context.Users.FirstOrDefault(u => u.Username == User.Identity.Name);
-
-            // 3. Verify they have confirmed their email
-            if (currentUser == null || currentUser.IsEmailConfirmed == false)
-            {
-                TempData["SuccessMessage"] = "You must confirm your email address before creating a guide!";
-                return RedirectToAction("Index"); // Kick them back to the list
-            }
-
-            return View(new TutorialViewModel()); // Passing ViewModel to View if they pass the check
+            return View();
         }
 
-        // 3. ADD DATA (POST)
+        [Authorize]
         [HttpPost]
-        public IActionResult Create(TutorialViewModel model)
+        public IActionResult Create(Tutorial tutorial)
         {
-            
-            if (ModelState.IsValid) // Checking Validations
+            if (ModelState.IsValid)
             {
-                var newTutorial = new Tutorial
-                {
-                    Title = model.Title,
-                    Content = model.Content,
-                    Author = model.Author,
-                    CreatedDate = DateTime.Now
-                };
+                tutorial.Author = User.Identity.Name;
+                tutorial.CreatedDate = DateTime.Now;
 
-                _context.Tutorials.Add(newTutorial);
+                _context.Tutorials.Add(tutorial);
                 _context.SaveChanges();
-
-                // Using TempData for a one-time success message after redirect
-                TempData["SuccessMessage"] = "Tutorial created successfully!";
                 return RedirectToAction("Index");
             }
-            return View(model);
+            return View(tutorial);
         }
 
-        // 4. UPDATE DATA (GET)
+        // --- 4. EDIT ---
+        [Authorize]
+        [HttpGet]
         public IActionResult Edit(int id)
         {
             var tutorial = _context.Tutorials.Find(id);
             if (tutorial == null) return NotFound();
 
-            var model = new TutorialViewModel
-            {
-                Id = tutorial.Id,
-                Title = tutorial.Title,
-                Content = tutorial.Content,
-                Author = tutorial.Author
-            };
-            return View(model);
+            return View(tutorial);
         }
 
-        // 4. UPDATE DATA (POST)
+        [Authorize]
         [HttpPost]
-        public IActionResult Edit(TutorialViewModel model)
+        public IActionResult Edit(Tutorial tutorial)
         {
             if (ModelState.IsValid)
             {
-                var tutorial = _context.Tutorials.Find(model.Id);
-                if (tutorial != null)
+                var existingTutorial = _context.Tutorials.Find(tutorial.Id);
+                if (existingTutorial != null)
                 {
-                    tutorial.Title = model.Title;
-                    tutorial.Content = model.Content;
-                    tutorial.Author = model.Author;
-                    _context.SaveChanges();
+                    existingTutorial.Title = tutorial.Title;
+                    existingTutorial.Content = tutorial.Content;
 
-                    TempData["SuccessMessage"] = "Tutorial updated!";
+                    _context.SaveChanges();
                     return RedirectToAction("Index");
                 }
             }
-            return View(model);
+            return View(tutorial);
         }
 
-        // 5. DELETE DATA
+        // --- 5. DELETE (THE ONLY THING LOCKED TO ADMIN) ---
+        [Authorize(Roles = "Admin")]
+        [HttpGet]
         public IActionResult Delete(int id)
         {
+            // 1. Find the tutorial in the database
             var tutorial = _context.Tutorials.Find(id);
+
+            // 2. If it exists, permanently remove it
             if (tutorial != null)
             {
                 _context.Tutorials.Remove(tutorial);
                 _context.SaveChanges();
-                TempData["SuccessMessage"] = "Tutorial deleted!";
+
+                // Let the Admin know it worked
+                TempData["SuccessMessage"] = "Tutorial successfully deleted by Admin.";
             }
+
+            // 3. Refresh the page
             return RedirectToAction("Index");
         }
+
+        // --- 6. MY GUIDES DASHBOARD ---
+        [Authorize]
         [HttpGet]
         public IActionResult MyGuides()
         {
-            // 1. Kick them out if they aren't logged in
-            if (!User.Identity.IsAuthenticated)
-            {
-                return RedirectToAction("Login", "Account");
-            }
-
-            // 2. Query the database for ONLY the tutorials written by this specific user
             var myTutorials = _context.Tutorials
                 .Where(t => t.Author == User.Identity.Name)
                 .ToList();
 
-            // 3. Send that filtered list to the view
             return View(myTutorials);
+        }
+
+        // --- 7. SEARCH ---
+        [HttpGet]
+        public IActionResult Search(string query)
+        {
+            if (string.IsNullOrWhiteSpace(query))
+            {
+                return RedirectToAction("Index");
+            }
+
+            var searchResults = _context.Tutorials
+                .Where(t => t.Title.Contains(query) || t.Content.Contains(query))
+                .ToList();
+
+            ViewBag.SearchTerm = query;
+            ViewBag.ResultCount = searchResults.Count;
+
+            return View("SearchResults", searchResults);
         }
     }
 }

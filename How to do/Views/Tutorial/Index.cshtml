@@ -1,9 +1,8 @@
 ﻿@model IEnumerable<HowToDoWeb.Models.Tutorial>
 
 @{
-    // Pulling the layout dynamic title from the Controller via ViewData
-    ViewData["Title"] = ViewData["PageTitle"];
-    Layout = "~/Views/Shared/_Layout.cshtml"; // Using standard user layout
+    ViewData["Title"] = "All Guides";
+    Layout = "~/Views/Shared/_Layout.cshtml";
 }
 
 <div class="container mt-4">
@@ -32,6 +31,7 @@
                     </div>
                     <div class="card-footer bg-transparent border-top-0 d-flex justify-content-between">
                         <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-outline-info">Read Details</a>
+
                         <div>
                             <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-warning">Edit</a>
                             <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger" onclick="return confirm('Are you sure?');">Delete</a>

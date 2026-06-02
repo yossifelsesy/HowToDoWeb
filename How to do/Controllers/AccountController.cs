@@ -82,7 +82,15 @@ namespace HowToDoWeb.Controllers
 
                 if (user != null)
                 {
+                    // 1. Give them their standard name badge
                     var claims = new List<Claim> { new Claim(ClaimTypes.Name, user.Username) };
+
+                    // 2. THE CRITICAL STEP: Give the Admin their VIP badge
+                    if (user.Username == "Admin")
+                    {
+                        claims.Add(new Claim(ClaimTypes.Role, "Admin"));
+                    }
+
                     var identity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
                     var principal = new ClaimsPrincipal(identity);
 
@@ -130,6 +138,12 @@ namespace HowToDoWeb.Controllers
         {
             await HttpContext.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
             return RedirectToAction("Index", "Home");
+        }
+
+        [HttpGet]
+        public IActionResult AccessDenied()
+        {
+            return View();
         }
     }
 }
